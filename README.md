@@ -82,7 +82,15 @@ Development and release testing used an Apple Silicon Mac running macOS 26.5.1. 
 - a further one-minute timed session, with 19 successful HTTPS checks;
 - timer expiry restored normal sleep settings.
 
-The source-release build, installation, and uninstall were tested on actual hardware, including menu app launch, password-free enable and disable, and automatic timer expiry. The original installed utility was then restored successfully. Thermal pressure was simulated in the decision tests. The explicit closed-lid sleep request was added after the original test showed normal sleep settings restored without a new sleep event. Its physical sleep behavior still needs to be verified on real hardware. Other macOS versions and Mac models have not been tested.
+The source-release build, installation, and uninstall were tested on actual hardware, including menu app launch, password-free enable and disable, and automatic timer expiry.
+
+An additional physical test on battery power verified the explicit sleep request in the installed development build, which uses the same timer-to-sleep transition as the released helper:
+
+- With the lid closed, a 30-second timer ran while HTTPS checks continued to succeed over the existing Wi-Fi connection.
+- At expiry, the helper restored normal sleep, requested `pmset sleepnow`, and logged that the request was accepted.
+- The macOS power log recorded `Entering Sleep state due to 'Software Sleep'`, followed by a wake from Deep Idle when the lid was opened 143 seconds later.
+
+Thermal pressure was simulated in the decision tests. Other macOS versions and Mac models have not been tested.
 
 Sleep prevention is a global macOS setting. Run only one tool that manages `SleepDisabled` at a time. When disabling or uninstalling Mac Keep Awake, the setting is restored to normal sleep. Keep a working MacBook ventilated while its lid is closed.
 
